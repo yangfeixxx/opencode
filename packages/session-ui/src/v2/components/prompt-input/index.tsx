@@ -196,7 +196,7 @@ export function PromptInputV2(props: PromptInputV2Props) {
         </div>
 
         <div class="flex h-11 items-center px-2">
-          <Show when={state.mode === "shell"}>
+          <Show when={props.controller.features.shell && state.mode === "shell"}>
             <ButtonV2
               data-action="prompt-shell-exit"
               type="button"
@@ -223,6 +223,9 @@ export function PromptInputV2(props: PromptInputV2Props) {
               keybind={props.attachKeybind ?? ["Mod", "U"]}
               attachLabel={i18n.t("ui.promptInput.attachments")}
               attachShortcut={props.attachShortcut ?? "Mod+U"}
+              commands={props.controller.features.commands}
+              context={props.controller.features.context}
+              shell={props.controller.features.shell}
               commandsLabel={i18n.t("ui.promptInput.commands")}
               contextLabel={i18n.t("ui.promptInput.context")}
               shellLabel={i18n.t("ui.promptInput.shell")}
@@ -488,6 +491,9 @@ export function PromptInputV2AddMenu(props: {
   keybind?: string[]
   attachLabel: string
   attachShortcut?: string
+  commands?: boolean
+  context?: boolean
+  shell?: boolean
   commandsLabel: string
   contextLabel: string
   shellLabel: string
@@ -506,35 +512,57 @@ export function PromptInputV2AddMenu(props: {
         </>
       }
     >
-      <MenuV2 gutter={6} modal={false} placement="top-start">
-        <MenuV2.Trigger
-          as={IconButtonV2}
-          data-action="prompt-attach"
-          type="button"
-          icon={<IconV2 name="plus" />}
-          variant="ghost-muted"
-          size="large"
-          disabled={props.disabled}
-          aria-label={props.title}
-        />
-        <MenuV2.Portal>
-          <MenuV2.Content style={{ "min-width": "180px" }}>
-            <MenuV2.Item onSelect={props.onAttach} shortcut={props.attachShortcut}>
-              {props.attachLabel}
-            </MenuV2.Item>
-            <MenuV2.Separator />
-            <MenuV2.Item onSelect={props.onCommands} shortcut="/">
-              {props.commandsLabel}
-            </MenuV2.Item>
-            <MenuV2.Item onSelect={props.onContext} shortcut="@">
-              {props.contextLabel}
-            </MenuV2.Item>
-            <MenuV2.Item onSelect={props.onShell} shortcut="!">
-              {props.shellLabel}
-            </MenuV2.Item>
-          </MenuV2.Content>
-        </MenuV2.Portal>
-      </MenuV2>
+      <Show
+        when={props.commands || props.context || props.shell}
+        fallback={
+          <IconButtonV2
+            data-action="prompt-attach"
+            type="button"
+            icon={<IconV2 name="plus" />}
+            variant="ghost-muted"
+            size="large"
+            disabled={props.disabled}
+            aria-label={props.title}
+            onClick={props.onAttach}
+          />
+        }
+      >
+        <MenuV2 gutter={6} modal={false} placement="top-start">
+          <MenuV2.Trigger
+            as={IconButtonV2}
+            data-action="prompt-attach"
+            type="button"
+            icon={<IconV2 name="plus" />}
+            variant="ghost-muted"
+            size="large"
+            disabled={props.disabled}
+            aria-label={props.title}
+          />
+          <MenuV2.Portal>
+            <MenuV2.Content style={{ "min-width": "180px" }}>
+              <MenuV2.Item onSelect={props.onAttach} shortcut={props.attachShortcut}>
+                {props.attachLabel}
+              </MenuV2.Item>
+              <MenuV2.Separator />
+              <Show when={props.commands}>
+                <MenuV2.Item onSelect={props.onCommands} shortcut="/">
+                  {props.commandsLabel}
+                </MenuV2.Item>
+              </Show>
+              <Show when={props.context}>
+                <MenuV2.Item onSelect={props.onContext} shortcut="@">
+                  {props.contextLabel}
+                </MenuV2.Item>
+              </Show>
+              <Show when={props.shell}>
+                <MenuV2.Item onSelect={props.onShell} shortcut="!">
+                  {props.shellLabel}
+                </MenuV2.Item>
+              </Show>
+            </MenuV2.Content>
+          </MenuV2.Portal>
+        </MenuV2>
+      </Show>
     </TooltipV2>
   )
 }

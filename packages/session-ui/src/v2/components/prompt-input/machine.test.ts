@@ -64,6 +64,25 @@ describe("prompt input v2 interaction machine", () => {
     expect(result.commands).toContainEqual({ type: "draft.setText", value: "" })
   })
 
+  test("treats disabled command, context, and shell triggers as plain text", () => {
+    const features = { commands: false, context: false, shell: false }
+    const results = ["/", "@", "!"].map((value) =>
+      transitionPromptInputV2(
+        createPromptInputV2InteractionState(),
+        { type: "input.changed", value, features },
+        persisted(),
+      ),
+    )
+
+    expect(results.map((result) => result.state.mode)).toEqual(["normal", "normal", "normal"])
+    expect(results.map((result) => result.state.popover.type)).toEqual(["closed", "closed", "closed"])
+    expect(results.map((result) => result.commands[0])).toEqual([
+      { type: "draft.setText", value: "/" },
+      { type: "draft.setText", value: "@" },
+      { type: "draft.setText", value: "!" },
+    ])
+  })
+
   test("leaves shell mode with escape", () => {
     const state = { ...createPromptInputV2InteractionState(), mode: "shell" as const }
     const result = transitionPromptInputV2(

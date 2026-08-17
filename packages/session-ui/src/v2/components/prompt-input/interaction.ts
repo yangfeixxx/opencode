@@ -49,6 +49,12 @@ export type PromptInputV2ViewConfig = {
   onDrop?: (event: DragEvent) => void
 }
 
+export type PromptInputV2Features = {
+  commands?: boolean
+  context?: boolean
+  shell?: boolean
+}
+
 export function createPromptInputV2State() {
   return createStore(createPromptInputV2InteractionState())
 }
@@ -58,9 +64,10 @@ export function createPromptInputV2Controller(input: {
   state?: ReturnType<typeof createPromptInputV2State>
   identity?: Accessor<unknown>
   history?: PromptInputV2History
-  commands: Accessor<PromptInputV2Suggestion[]>
-  context: Accessor<PromptInputV2Suggestion[]>
-  searchContextFiles: (query: string) => PromptInputV2Suggestion[] | Promise<PromptInputV2Suggestion[]>
+  features?: PromptInputV2Features
+  commands?: Accessor<PromptInputV2Suggestion[]>
+  context?: Accessor<PromptInputV2Suggestion[]>
+  searchContextFiles?: (query: string) => PromptInputV2Suggestion[] | Promise<PromptInputV2Suggestion[]>
   openAttachment?: (attachment: PromptInputV2Attachment) => void
   openContext?: (key: string) => void
   onContextRemove?: (item: PromptInputV2Comment) => void
@@ -73,6 +80,11 @@ export function createPromptInputV2Controller(input: {
   let fileInput: HTMLInputElement | undefined
   const draft = createPromptInputV2Store(input.store)
   const [state, setState] = input.state ?? createPromptInputV2State()
+  const features = {
+    commands: input.features?.commands ?? true,
+    context: input.features?.context ?? true,
+    shell: input.features?.shell ?? true,
+  }
   if (input.identity) {
     createEffect(on(input.identity, () => setState(reconcile(createPromptInputV2InteractionState())), { defer: true }))
   }
@@ -108,11 +120,11 @@ export function createPromptInputV2Controller(input: {
   }
   const contextList = useFilteredList<PromptInputV2Suggestion>({
     items: async (query) => {
-      const fixed = input.context().filter((item) => item.kind !== "file")
-      const recent = input.context().filter((item) => item.kind === "file" && item.recent)
+      const fixed = (input.context?.() ?? []).filter((item) => item.kind !== "file")
+      const recent = (input.context?.() ?? []).filter((item) => item.kind === "file" && item.recent)
       if (!query.trim()) return [...fixed, ...recent]
       const seen = new Set(recent.map((item) => item.id))
-      const files = (await input.searchContextFiles(query)).filter((item) => !seen.has(item.id))
+      const files = (await input.searchContextFiles?.(query))?.filter((item) => !seen.has(item.id)) ?? []
       return [...fixed, ...recent, ...files]
     },
     key: (item) => item.id,
@@ -131,7 +143,7 @@ export function createPromptInputV2Controller(input: {
     },
   })
   const commandList = useFilteredList<PromptInputV2Suggestion>({
-    items: () => input.commands(),
+    items: () => input.commands?.() ?? [],
     key: (item) => item.id,
     filterKeys: ["trigger", "title"],
   })
@@ -160,6 +172,9 @@ export function createPromptInputV2Controller(input: {
   }
 
   function dispatch(event: PromptInputV2InteractionEvent) {
+    if (event.type === "commands.open" && !features.commands) return false
+    if (event.type === "context.open" && !features.context) return false
+    if (event.type === "mode.shell" && !features.shell) return false
     const mode = state.mode
     const result = transitionPromptInputV2(state, event, draft.state)
     const action = event.type === "popover.select" ? input.onSuggestionSelect?.(event.item) : undefined
@@ -292,6 +307,7 @@ export function createPromptInputV2Controller(input: {
   return {
     state,
     view: input.view,
+    features,
     suggestions,
     dispatch,
     onKeyDown,
@@ -340,7 +356,7 @@ export function createPromptInputV2Controller(input: {
     restoreFocus,
     onInput(value: string, prompt?: PromptInputV2PersistedState["prompt"], cursor?: number) {
       if (prompt) draft.setPrompt(prompt, cursor)
-      dispatch({ type: "input.changed", value, persist: !prompt })
+      dispatch({ type: "input.changed", value, persist: !prompt, features })
     },
     onCursor(cursor: number) {
       draft.setCursor(cursor)

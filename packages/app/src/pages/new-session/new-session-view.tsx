@@ -44,7 +44,7 @@ export function NewSessionView(props: {
           <Show when={props.project.selected()}>
             <div class="flex w-full max-w-[760px] flex-1 flex-col items-center justify-center pb-8">
               <h1 class="text-center text-[28px] leading-9 tracking-[-0.5px] text-v2-text-text-base [font-weight:530]">
-                {language.t("session.new.prompt.title", { project: selectedName() })}
+                {language.t("session.new.title")} · {selectedName()}
               </h1>
               <div class="mt-8 grid w-full grid-cols-2 gap-3 lg:grid-cols-4">
                 {suggestions.map((suggestion) => (

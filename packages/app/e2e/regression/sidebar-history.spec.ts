@@ -60,7 +60,7 @@ test("shows searchable recent sessions in the new layout sidebar", async ({ page
 
   await sidebar.locator('[data-action="sidebar-new-session"]').click()
   await expect(page).toHaveURL(/\/new-session\?draftId=/)
-  await expect(page.getByRole("heading", { name: "What should we build in smoke-project?" })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Build anything · smoke-project" })).toBeVisible()
 
   const suggestion = page.getByRole("button", { name: "What is the tech stack of this project?" })
   await expect(suggestion).toBeVisible()
@@ -68,9 +68,19 @@ test("shows searchable recent sessions in the new layout sidebar", async ({ page
   const prompt = page.getByRole("textbox", { name: "Prompt" })
   await expect(prompt).toContainText("What is the tech stack of this project?")
 
+  const fileChooser = page.waitForEvent("filechooser")
+  await page.locator('[data-action="prompt-attach"]').click()
+  await fileChooser
+
+  const suggestions = page.locator("[data-suggestion-id]")
+  await prompt.fill("/")
+  await expect(prompt).toContainText("/")
+  await expect(suggestions).toHaveCount(0)
+  await prompt.fill("@")
+  await expect(prompt).toContainText("@")
+  await expect(suggestions).toHaveCount(0)
   await prompt.fill("!")
-  const exitShell = page.locator('[data-action="prompt-shell-exit"]')
-  await expect(exitShell).toBeVisible()
-  await exitShell.click()
-  await expect(exitShell).toBeHidden()
+  await expect(prompt).toContainText("!")
+  await expect(suggestions).toHaveCount(0)
+  await expect(page.locator('[data-action="prompt-shell-exit"]')).toHaveCount(0)
 })

@@ -15,7 +15,12 @@ export type PromptInputV2InteractionState = {
 }
 
 export type PromptInputV2InteractionEvent =
-  | { type: "input.changed"; value: string; persist?: boolean }
+  | {
+      type: "input.changed"
+      value: string
+      persist?: boolean
+      features?: { commands: boolean; context: boolean; shell: boolean }
+    }
   | { type: "commands.open" }
   | { type: "context.open" }
   | { type: "popover.query"; value: string }
@@ -61,7 +66,9 @@ export function transitionPromptInputV2(
   event: PromptInputV2InteractionEvent,
   persisted: PromptInputV2PersistedState,
 ): PromptInputV2Transition {
-  if (event.type === "input.changed") return inputChanged(state, event.value, event.persist !== false, persisted.cursor)
+  if (event.type === "input.changed") {
+    return inputChanged(state, event.value, event.persist !== false, persisted.cursor, event.features)
+  }
   if (event.type === "commands.open") return openCommands(state, persisted)
   if (event.type === "context.open") return openContext(state, persisted)
   if (event.type === "popover.query") return queryChanged(state, event.value)
@@ -86,14 +93,15 @@ function inputChanged(
   value: string,
   persist: boolean,
   cursor: number | undefined,
+  features = { commands: true, context: true, shell: true },
 ): PromptInputV2Transition {
   const setText: PromptInputV2InteractionCommand[] = persist ? [{ type: "draft.setText", value }] : []
-  if (state.mode === "normal" && value === "!") {
+  if (features.shell && state.mode === "normal" && value === "!") {
     return changed({ ...state, mode: "shell", popover: { type: "closed" }, focus: "editor" }, [
       { type: "draft.setText", value: "" },
     ])
   }
-  const context = value.slice(0, cursor ?? value.length).match(/(?:^|\s)@([^\s@]*)$/)
+  const context = features.context ? value.slice(0, cursor ?? value.length).match(/(?:^|\s)@([^\s@]*)$/) : undefined
   if (context) {
     const query = context[1] ?? ""
     return changed({ ...state, popover: { type: "context", query }, focus: "editor" }, [
@@ -102,7 +110,7 @@ function inputChanged(
     ])
   }
 
-  const command = value.match(/^\/(\S*)$/)
+  const command = features.commands ? value.match(/^\/(\S*)$/) : undefined
   if (command) {
     const query = command[1] ?? ""
     return changed({ ...state, popover: { type: "command-inline", query }, focus: "editor" }, [
