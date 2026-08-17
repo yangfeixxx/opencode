@@ -1,0 +1,39 @@
+packages/session-ui/src/v2/components/prompt-input/interaction.ts
+  d08cf154a61fbbb3 52-57,67-70,83-87,123-124,127,146,175-177,310,359
+packages/app/src/pages/new-session/new-session-view.tsx
+  d08cf154a61fbbb3 47
+packages/app/src/components/prompt-input.tsx
+  d08cf154a61fbbb3 971
+packages/session-ui/src/v2/components/prompt-input/machine.ts
+  d08cf154a61fbbb3 18-23,69-71,96,99,104,113
+packages/app/src/components/prompt-input/placeholder.test.ts
+  d08cf154a61fbbb3 2
+packages/app/e2e/regression/sidebar-history.spec.ts
+  d08cf154a61fbbb3 63,71-81,83-85
+packages/session-ui/src/v2/components/prompt-input/index.tsx
+  d08cf154a61fbbb3 199,226-228,494-496,515-565
+packages/session-ui/src/v2/components/prompt-input/machine.test.ts
+  d08cf154a61fbbb3 67-85
+packages/app/src/components/prompt-input-v2.tsx
+  d08cf154a61fbbb3 14,27,216,251
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.2-bit.10+672fbf0",
+  "base_commit_sha": "80e7a14ceedec516f9f8ef4a206e3f48b0165fe2",
+  "prompts": {
+    "d08cf154a61fbbb3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a01095-070c-79c0-9c76-eec59b1594bf",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "sh01798ml",
+      "messages": [],
+      "total_additions": 136,
+      "total_deletions": 285,
+      "accepted_lines": 136,
+      "overriden_lines": 0
+    }
+  }
+}
