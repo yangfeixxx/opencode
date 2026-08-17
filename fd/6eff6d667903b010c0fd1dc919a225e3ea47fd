@@ -1,0 +1,25 @@
+packages/app/e2e/regression/sidebar-history.spec.ts
+  d08cf154a61fbbb3 68-75
+packages/session-ui/src/v2/components/prompt-input/index.tsx
+  d08cf154a61fbbb3 1,163,199-213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.2-bit.10+672fbf0",
+  "base_commit_sha": "fd6eff6d667903b010c0fd1dc919a225e3ea47fd",
+  "prompts": {
+    "d08cf154a61fbbb3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a01095-070c-79c0-9c76-eec59b1594bf",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "sh01798ml",
+      "messages": [],
+      "total_additions": 26,
+      "total_deletions": 4,
+      "accepted_lines": 25,
+      "overriden_lines": 0
+    }
+  }
+}
