@@ -65,5 +65,12 @@ test("shows searchable recent sessions in the new layout sidebar", async ({ page
   const suggestion = page.getByRole("button", { name: "What is the tech stack of this project?" })
   await expect(suggestion).toBeVisible()
   await suggestion.click()
-  await expect(page.getByRole("textbox", { name: "Prompt" })).toContainText("What is the tech stack of this project?")
+  const prompt = page.getByRole("textbox", { name: "Prompt" })
+  await expect(prompt).toContainText("What is the tech stack of this project?")
+
+  await prompt.fill("!")
+  const exitShell = page.locator('[data-action="prompt-shell-exit"]')
+  await expect(exitShell).toBeVisible()
+  await exitShell.click()
+  await expect(exitShell).toBeHidden()
 })
