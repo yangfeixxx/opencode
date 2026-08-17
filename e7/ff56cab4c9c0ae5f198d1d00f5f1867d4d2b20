@@ -1,0 +1,43 @@
+packages/app/src/pages/layout/sidebar-history.tsx
+  d08cf154a61fbbb3 1-354
+packages/app/src/pages/new-session.tsx
+  d08cf154a61fbbb3 44
+packages/app/src/pages/layout/sidebar-history-data.test.ts
+  d08cf154a61fbbb3 1-83
+packages/app/src/pages/new-session/new-session-view.tsx
+  d08cf154a61fbbb3 3,15,24-39,42-54,56-60,62-90
+packages/app/src/pages/layout-new.tsx
+  d08cf154a61fbbb3 1,6-8,11,15-17,21,26,32-41,51,59-69
+packages/app/src/i18n/zh.ts
+  d08cf154a61fbbb3 794
+packages/desktop/src/main/index.ts
+  d08cf154a61fbbb3 116-121
+packages/app/src/components/titlebar.tsx
+  d08cf154a61fbbb3 44,64-68,180-182,367-374,376-382,385-396,398-425,427-449
+packages/app/src/i18n/en.ts
+  d08cf154a61fbbb3 729
+packages/app/e2e/regression/sidebar-history.spec.ts
+  d08cf154a61fbbb3 1-69
+packages/app/src/pages/layout/sidebar-history-data.ts
+  d08cf154a61fbbb3 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.2-bit.10+672fbf0",
+  "base_commit_sha": "e7ff56cab4c9c0ae5f198d1d00f5f1867d4d2b20",
+  "prompts": {
+    "d08cf154a61fbbb3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a01095-070c-79c0-9c76-eec59b1594bf",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "sh01798ml",
+      "messages": [],
+      "total_additions": 1113,
+      "total_deletions": 560,
+      "accepted_lines": 746,
+      "overriden_lines": 0
+    }
+  }
+}
