@@ -791,6 +791,7 @@ export const dict = {
   "session.new.project.new": "新建项目",
   "session.new.project.search": "搜索项目",
   "session.new.project.add": "添加项目",
+  "session.new.prompt.title": "你想让我们在 {{project}} 中构建什么？",
   "session.new.worktree.main": "主分支",
   "session.new.worktree.mainWithBranch": "主分支（{{branch}}）",
   "session.new.worktree.create": "创建新的 worktree",
